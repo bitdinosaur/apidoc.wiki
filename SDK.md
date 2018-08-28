@@ -4,6 +4,8 @@
 
 ### Python SDK
 
+[sdk.py](https://github.com/bitdinosaur/apidoc/blob/master/sdk.py)
+
 感谢热心网友XXX
 
 ### Java SDK
