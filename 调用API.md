@@ -148,6 +148,37 @@ API域名为`api.omegax.com`，仅支持https方式。
 * K_1_HOUR：每小时K线
 * K_1_DAY：每日K线
 
+### GET /v1/user/accounts
+
+获取当前用户的账户信息，返回示例：
+
+```
+{
+  "accounts": [
+    {
+      "currency": "BTC",
+      "available": 2.1103, // 可用数量
+      "frozen": 0.1209, // 冻结数量
+      "locked": 0 // 锁定数量
+    },
+    {
+      "currency": "ETH",
+      "available": 9.8464,
+      "frozen": 0,
+      "locked": 0
+    },
+    {
+      "currency": "USDT",
+      "available": 1200.00,
+      "frozen": 0,
+      "locked": 0
+    }
+  ]
+}
+```
+
+其中，每个币种的可用指可用于下单的数量，冻结是因买卖冻结的数量，锁定是暂时无法使用的数量。
+
 ### GET /v1/trade/orders/{ID}
 
 获取指定ID的订单信息。例如：`GET /v1/trade/orders/5124499`，返回示例：
@@ -178,6 +209,27 @@ API域名为`api.omegax.com`，仅支持https方式。
 * PARTIAL_CANCELLED: 订单部分成交后被取消。
 
 订单的最终状态仅限FULLY_FILLED、FULLY_CANCELLED、PARTIAL_CANCELLED。
+
+### GET /v1/trade/orders
+
+获取已有的订单列表。参数包括：
+
+* symbol：可选，只返回指定交易对的订单；
+* limit：可选，最多返回的订单数量，默认100；
+* offsetId：可选，返回小于指定ID的订单，用于分页。
+
+例如，返回最近20个BTC_USDT的订单：`GET /v1/trade/orders?symbol=BTC_USDT&limit=20`。返回示例：
+
+```
+{
+  "orders": [  
+    { order1信息 },
+    { order2信息 },
+    { order3信息 },
+    ...
+  ]
+}
+```
 
 ### POST /v1/trade/orders
 
