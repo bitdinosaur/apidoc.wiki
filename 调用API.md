@@ -275,14 +275,8 @@ API域名为`api.omegax.com`，仅支持https方式。
 }
 ```
 
-## SDK
+### POST /v1/trade/orders/{ID}/cancel
 
-直接通过原始https调用API，需要自己构造签名，解析返回JSON等，工作量繁琐。因此，我们提供了常用语言的SDK，方便调用。
+取消指定ID的订单。POST数据可为空。
 
-### Python SDK
-
-感谢热心网友XXX
-
-### Java SDK
-
-感谢热心网友XXX
+注意：取消是否成功取决于目标订单的状态。目标订单状态为SEQUENCED时可成功取消，成功取消后的订单状态为PARTIAL_CANCELLED或FULLY_CANCELLED。
